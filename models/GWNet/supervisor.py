@@ -139,9 +139,9 @@ class GraphWaveNetSupervisor:
                 all_labels.append(y_true)
             preds = torch.cat(all_preds, dim=0)
             labels = torch.cat(all_labels, dim=0)
-            # 逐步输出损失
-            for i in range(preds.shape[1]):
-                mae, rmse, wmape = metric(preds[:, :, :, i], labels[:, :, :, i])
+            # preds and labels are shaped [batch, output_dim, nodes, horizon].
+            for i in range(preds.shape[-1]):
+                mae, rmse, wmape = metric(preds[..., i], labels[..., i])
                 self._logger.info(
                     "Horizon %d, MAE: %.4f, WMAPE: %.4f, RMSE: %.4f",
                     i + 1,

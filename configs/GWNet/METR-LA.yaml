@@ -8,7 +8,7 @@ data:
   num_workers: 0
   dataset_dir: ../Data2Model/datasets/METR-LA
   graph_pkl_filename: ../Data2Model/datasets/METR-LA/adj_mx.pkl
-  adj_type: doubletransition
+  adjtype: doubletransition
   randomadj: True
   aptonly: False
 
@@ -20,7 +20,7 @@ model:
   output_dim: 1
   num_nodes: 207
   gcn_bool: True
-  addaptadj: True
+  adddaptadj: True
 
 train:
   max_grad_norm: 5
