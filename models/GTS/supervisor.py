@@ -102,7 +102,8 @@ class GTSSupervisor:
         # model_path = os.path.join(self._model_dir, f'epo{epoch}.tar')
         model_path = os.path.join(self._model_dir, f'best_{self.seed}.tar')
         
-        config = dict(self._kwargs)
+        config = {}
+        config['args'] = dict(self._kwargs)
         config['model_state_dict'] = self.model.state_dict()
         config['epoch'] = epoch
         # torch.save(config, 'models/epo%d.tar' % epoch)
@@ -247,7 +248,7 @@ class GTSSupervisor:
         
         # 开始训练
         for epoch_num in range(self._epoch_num, epochs):
-            self.model = self.model.train()
+            self.model.train()
             losses = []
             start_time = time.time()
             temp = self.temperature

@@ -5,6 +5,9 @@ import pandas as pd
 import numpy as np
 from utils import StandardScaler
 
+import warnings
+warnings.filterwarnings('ignore')
+
 
 class STFDataset(Dataset):
     def __init__(self, dataset_dir: str, train_val_test_ratio: List[float], input_len: int, output_len: int, mode: str = "train"):
@@ -14,7 +17,6 @@ class STFDataset(Dataset):
                 train_val_test_ratio(List[float]): Ratio of train, validation and test datasets.
                 input_len(int): Length of the input sequence.
                 output_len(int): Length of the output sequence.
-                steps_per_day(int): Number of steps per day.
         """
         self.dataset_dir = dataset_dir
         self.train_val_test_ratio = train_val_test_ratio
@@ -22,6 +24,8 @@ class STFDataset(Dataset):
         self.output_len = output_len
         self.mode = mode
         assert mode in ["train", "val", "test"], "mode should be one of ['train', 'val', 'test']"
+        self.scaler = None
+        self.data = None
         self.read_data()
 
 
@@ -92,7 +96,7 @@ class STFDataset(Dataset):
         return max(0, len(self.data) - self.input_len - self.output_len + 1)
 
 
-    def __getitem__(self, idx):
-        x = self.data[idx : idx + self.input_len]  # (input_len, num_nodes, 3)
-        y = self.data[idx + self.input_len : idx + self.input_len + self.output_len]  # (output_len, num_nodes, 3)
+    def __getitem__(self, index):
+        x = self.data[index : index + self.input_len]  # (input_len, num_nodes, 3)
+        y = self.data[index + self.input_len : index + self.input_len + self.output_len]  # (output_len, num_nodes, 3)
         return x, y

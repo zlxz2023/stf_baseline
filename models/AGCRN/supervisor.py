@@ -81,7 +81,8 @@ class AGCRNSupervisor:
         os.makedirs(self._model_dir, exist_ok=True)
         model_path = os.path.join(self._model_dir, f'best_{self.seed}.pth')
         
-        config = dict(self._kwargs)
+        config = {}
+        config['args'] = dict(self._kwargs)
         config['model_state_dict'] = self.model.state_dict()
         config['epoch'] = epoch
         # torch.save(config, 'models/epo%d.tar' % epoch)

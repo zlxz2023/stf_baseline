@@ -1,5 +1,5 @@
 ---
-base_dir: runs/log/STAEformer
+base_dir: runs/log/STWave
 log_level: INFO
 data:
   batch_size: 16
